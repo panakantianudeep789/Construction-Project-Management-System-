@@ -1,0 +1,12 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const siteController_1 = require("../controllers/siteController");
+const auth_1 = require("../middleware/auth");
+const router = (0, express_1.Router)();
+router.get('/', auth_1.authenticateToken, siteController_1.getAllSites);
+router.get('/:id', auth_1.authenticateToken, siteController_1.getSiteById);
+router.post('/', auth_1.authenticateToken, (0, auth_1.authorizeRoles)(['Admin', 'Project Manager']), siteController_1.createSite);
+router.put('/:id', auth_1.authenticateToken, (0, auth_1.authorizeRoles)(['Admin', 'Project Manager']), siteController_1.updateSite);
+router.delete('/:id', auth_1.authenticateToken, (0, auth_1.authorizeRoles)(['Admin']), siteController_1.deleteSite);
+exports.default = router;
