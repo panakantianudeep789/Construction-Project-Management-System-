@@ -115,3 +115,10 @@ The system operates with 8 highly relational tables:
 6.  **`progress_updates`**: Weighted phase values log.
 7.  **`notifications`**: Live alert logs.
 8.  **`reports`**: Log audit histories.
+
+---
+
+## 👤 Author
+
+**Anudeep Panakanti**
+*   B.Tech CSE (AI & ML)
